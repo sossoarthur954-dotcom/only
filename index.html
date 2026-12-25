@@ -1,0 +1,1237 @@
+!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Joyeux Noël, Cesaria ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+
+  --gold: #e8c783;
+
+  --cream: #fff4dc;
+
+  --dark: #080d19;
+
+}
+
+* {
+
+  margin: 0;
+
+  padding: 0;
+
+  box-sizing: border-box;
+
+}
+
+html {
+
+  scroll-behavior: auto;
+
+}
+
+body {
+
+  background: var(--dark);
+
+  color: var(--cream);
+
+  font-family: 'Montserrat', sans-serif;
+
+  overflow-x: hidden;
+
+}
+
+#world {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #fff1c2, var(--gold), #b77b31);
+  box-shadow: 0 0 14px rgba(232,199,131,.75);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.sparkle-burst {
+  position: fixed;
+  z-index: 11;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.sparkle-burst span {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff1c2;
+  box-shadow: 0 0 12px 3px rgba(232,199,131,.85);
+  animation: sparkle-burst .8s ease-out forwards;
+}
+
+@keyframes sparkle-burst {
+  from { opacity: 1; transform: rotate(var(--angle)) translateY(0) scale(1); }
+  to { opacity: 0; transform: rotate(var(--angle)) translateY(-48px) scale(.15); }
+}
+
+main {
+
+  position: relative;
+
+  z-index: 2;
+
+}
+
+section {
+
+  min-height: 100svh;
+
+  padding: 100px 8%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  position: relative;
+
+}
+
+.content {
+
+  width: min(850px, 100%);
+
+  text-align: center;
+
+  opacity: 0;
+
+  transform: translateY(45px);
+
+}
+
+.eyebrow {
+
+  color: var(--gold);
+
+  text-transform: uppercase;
+
+  letter-spacing: 5px;
+
+  font-size: 10px;
+
+  margin-bottom: 25px;
+
+}
+
+h1, h2 {
+
+  font-family: 'Cormorant Garamond', serif;
+
+  font-weight: 400;
+
+}
+
+h1 {
+
+  font-size: clamp(55px, 10vw, 112px);
+
+  line-height: .95;
+
+}
+
+h2 {
+
+  font-size: clamp(42px, 7vw, 75px);
+
+  line-height: 1.05;
+
+  margin-bottom: 28px;
+
+}
+
+.script {
+
+  font-family: 'Great Vibes', cursive;
+
+  color: var(--gold);
+
+  font-size: clamp(45px, 8vw, 85px);
+
+}
+
+.gold {
+
+  color: var(--gold);
+
+}
+
+.description {
+
+  max-width: 570px;
+
+  margin: 28px auto;
+
+  color: rgba(255,244,220,.78);
+
+  font-size: 14px;
+
+  line-height: 2.2;
+
+  font-weight: 300;
+
+}
+
+.line {
+
+  width: 65px;
+
+  height: 1px;
+
+  background: var(--gold);
+
+  margin: 30px auto;
+
+}
+
+.scroll {
+
+  position: absolute;
+
+  bottom: 35px;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  font-size: 9px;
+
+  letter-spacing: 4px;
+
+  color: var(--gold);
+
+  text-transform: uppercase;
+
+}
+
+.scroll::after {
+
+  content: "";
+
+  display: block;
+
+  width: 1px;
+
+  height: 40px;
+
+  background: var(--gold);
+
+  margin: 15px auto 0;
+
+  animation: pulse 1.5s infinite;
+
+}
+
+@keyframes pulse {
+
+  0%, 100% { opacity: .3; transform: scaleY(.7); }
+
+  50% { opacity: 1; transform: scaleY(1); }
+
+}
+
+/* PHOTO GALLERY */
+
+.photo-grid {
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 28px;
+
+  margin-top: 40px;
+
+  flex-wrap: wrap;
+
+}
+
+.photo-frame {
+
+  width: min(260px, 42vw);
+
+  padding: 9px;
+
+  background: linear-gradient(145deg, #f7e4b5, #a77c3e, #f5d99e);
+
+  box-shadow: 0 15px 65px rgba(0,0,0,.55);
+
+  transform: rotate(-4deg);
+
+  transition: transform .5s ease;
+
+}
+
+.photo-frame:nth-child(2) {
+
+  transform: rotate(4deg) translateY(20px);
+
+}
+
+.photo-frame:hover {
+
+  transform: rotate(0deg) translateY(-8px);
+
+}
+
+.photo-frame img {
+
+  width: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  aspect-ratio: 3 / 4;
+
+}
+
+.caption {
+
+  padding: 13px 4px 5px;
+
+  font-family: 'Cormorant Garamond', serif;
+
+  font-size: 19px;
+
+  color: #332515;
+
+  background: #f8e9c8;
+
+}
+
+/* MESSAGE */
+
+.letter {
+
+  max-width: 650px;
+
+  margin: 35px auto;
+
+  padding: 38px 28px;
+
+  border: 1px solid rgba(232,199,131,.35);
+
+  background: rgba(255,255,255,.035);
+
+  backdrop-filter: blur(12px);
+
+}
+
+.letter p {
+
+  font-family: 'Cormorant Garamond', serif;
+
+  font-size: clamp(19px, 3vw, 25px);
+
+  line-height: 1.9;
+
+  color: #fff3dc;
+
+}
+
+.signature {
+
+  font-family: 'Great Vibes', cursive;
+
+  font-size: 43px;
+
+  color: var(--gold);
+
+  margin-top: 25px;
+
+}
+
+/* FINAL */
+
+.final-title {
+
+  font-size: clamp(65px, 12vw, 130px);
+
+  text-shadow: 0 0 40px rgba(232,199,131,.25);
+
+}
+
+.heart {
+
+  display: inline-block;
+
+  color: #e5a9a9;
+
+  animation: heartbeat 1.7s infinite;
+
+}
+
+@keyframes heartbeat {
+
+  0%, 100% { transform: scale(1); }
+
+  50% { transform: scale(1.2); }
+
+}
+
+footer {
+
+  text-align: center;
+
+  padding: 30px;
+
+  position: relative;
+
+  z-index: 2;
+
+  font-size: 9px;
+
+  letter-spacing: 3px;
+
+  color: rgba(255,244,220,.45);
+
+}
+
+@media(max-width:600px) {
+
+  section {
+
+    padding: 85px 7%;
+
+  }
+
+  .photo-grid {
+
+    gap: 12px;
+
+  }
+
+  .photo-frame {
+
+    width: 43%;
+
+  }
+
+  .letter {
+
+    padding: 28px 18px;
+
+  }
+
+}
+
+@media(prefers-reduced-motion: reduce) {
+
+  *, *::before, *::after {
+
+    animation-duration: .01ms !important;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+<div class="scroll-progress" aria-hidden="true"></div>
+<canvas id="world"></canvas>
+
+<main>
+
+  <!-- SCENE 1 : INTRODUCTION -->
+
+  <section id="intro">
+
+    <div class="content">
+
+      <div class="eyebrow">Une petite attention pour toi</div>
+
+      <h1>Joyeux<br><span class="gold">Noël</span></h1>
+
+      <div class="line"></div>
+
+      <div class="script">Cesaria ❤️</div>
+
+      <p class="description">
+
+        En cette période magique de l'année,
+
+        j'avais envie de créer quelque chose de spécial
+
+        pour te souhaiter un merveilleux Noël.
+
+      </p>
+
+    </div>
+
+    <div class="scroll">Défile doucement</div>
+
+  </section>
+
+  <!-- SCENE 2 : LES SOUVENIRS -->
+
+  <section id="souvenirs">
+
+    <div class="content">
+
+      <div class="eyebrow">Quelques instants précieux</div>
+
+      <h2>Une petite galerie<br>pour <span class="gold">toi</span></h2>
+
+      <div class="photo-grid">
+
+        <div class="photo-frame">
+
+          <img src="image1.jpeg" alt="Photo d'ARTHUR">
+
+          <div class="caption">Un joli souvenir</div>
+
+        </div>
+
+        <div class="photo-frame">
+
+          <img src="WhatsApp Image 2026-12-21 at 21.36.46.jpeg" alt="Photo de Cesaria">
+
+          <div class="caption">Une belle présence</div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SCENE 3 : LA MAGIE -->
+
+  <section id="magie">
+
+    <div class="content">
+
+      <div class="eyebrow">25 décembre · La magie de Noël</div>
+
+      <h2>Que cette journée<br>soit remplie de <span class="gold">bonheur</span></h2>
+
+      <div class="line"></div>
+
+      <p class="description">
+
+        Que les anges illuminent ton chemin,
+
+        que les petits moments deviennent de beaux souvenirs
+
+        et que cette fête t'apporte beaucoup de joie.
+
+      </p>
+
+      <div class="script">Profite de chaque instant ✨</div>
+
+    </div>
+
+  </section>
+
+  <!-- SCENE 4 : LE MESSAGE -->
+
+  <section id="message">
+
+    <div class="content">
+
+      <div class="eyebrow">Quelques mots sincères</div>
+
+      <h2>Un message<br><span class="gold">pour toi</span></h2>
+
+      <div class="letter">
+
+        <p>
+
+          Cesaria,
+
+          <br><br>
+
+          Je voulais simplement prendre un moment
+
+          pour te souhaiter un très beau Noël.
+
+          <br><br>
+
+          Que cette nouvelle période soit remplie
+
+          de bonheur, de belles surprises,
+
+          de réussite et de moments inoubliables.
+
+          <br><br>
+
+          Continue de sourire, de rêver
+
+          et de profiter de chaque belle chose
+
+          que la vie t'offre.
+
+          <br><br>
+
+          Tu mérites une fête aussi lumineuse
+
+          que les étoiles dans le ciel.
+
+        </p>
+
+        <div class="signature">Avec toute mon affection ❤️</div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SCENE 5 : LES VOEUX -->
+
+  <section id="voeux">
+
+    <div class="content">
+
+      <div class="eyebrow">Mes souhaits pour toi</div>
+
+      <h2>Un Noël rempli de...</h2>
+
+      <div class="line"></div>
+
+      <p class="description">
+
+        ✨ Des sourires qui durent.<br>
+
+        🌟 Des rêves qui deviennent réalité.<br>
+
+        🎁 Des surprises inattendues.<br>
+
+        ❤️ De la paix et beaucoup de bonheur.<br>
+
+        🥂 De nouvelles réussites.
+
+      </p>
+
+      <div class="script">Que du bonheur !</div>
+
+    </div>
+
+  </section>
+
+  <!-- SCENE 6 : FINAL -->
+
+  <section id="final">
+
+    <div class="content">
+
+      <div class="eyebrow">Un dernier petit mot...</div>
+
+      <h1 class="final-title">Joyeux<br><span class="gold">Noël</span></h1>
+
+      <div class="script">Cesaria <span class="heart">♥</span></div>
+
+      <div class="line"></div>
+
+      <p class="description">
+
+        Que cette fête soit magnifique.
+
+        <br>
+
+        Prends soin de toi et passe une merveilleuse journée.
+
+      </p>
+
+      <div class="eyebrow">Fait avec attention · Noël 2026</div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+
+  UNE PETITE CRÉATION POUR UN GRAND SOURIRE · 2026
+
+</footer>
+
+<!-- LIBRAIRIES -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script type="module">
+
+import * as THREE from
+
+'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+gsap.registerPlugin(ScrollTrigger);
+
+// Progression lumineuse et petite explosion dorée au clic/tap.
+const progressBar = document.querySelector('.scroll-progress');
+ScrollTrigger.create({
+  start: 0,
+  end: 'max',
+  onUpdate: self => gsap.set(progressBar, { scaleX: self.progress })
+});
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduceMotion) {
+  window.addEventListener('pointerdown', event => {
+    const burst = document.createElement('div');
+    burst.className = 'sparkle-burst';
+    burst.setAttribute('aria-hidden', 'true');
+    burst.style.left = `${event.clientX}px`;
+    burst.style.top = `${event.clientY}px`;
+    for (let i = 0; i < 12; i++) {
+      const particle = document.createElement('span');
+      particle.style.setProperty('--angle', `${i * 30}deg`);
+      particle.style.animationDelay = `${(i % 3) * 25}ms`;
+      burst.appendChild(particle);
+    }
+    document.body.appendChild(burst);
+    window.setTimeout(() => burst.remove(), 900);
+  });
+}
+
+const pointer = { x: 0, y: 0 };
+window.addEventListener('pointermove', event => {
+  pointer.x = (event.clientX / window.innerWidth - 0.5) * 2;
+  pointer.y = (event.clientY / window.innerHeight - 0.5) * 2;
+});
+window.addEventListener('pointerleave', () => {
+  pointer.x = 0;
+  pointer.y = 0;
+});
+
+// -----------------------------
+
+// 1. INITIALISATION THREE.JS
+
+// -----------------------------
+
+const canvas = document.querySelector('#world');
+
+const scene = new THREE.Scene();
+
+scene.background = new THREE.Color('#080d19');
+
+scene.fog = new THREE.FogExp2('#080d19', 0.035);
+
+const camera = new THREE.PerspectiveCamera(
+
+  45,
+
+  window.innerWidth / window.innerHeight,
+
+  0.1,
+
+  100
+
+);
+
+camera.position.set(0, 0, 9);
+
+const renderer = new THREE.WebGLRenderer({
+
+  canvas,
+
+  antialias: true,
+
+  alpha: false
+
+});
+
+renderer.setPixelRatio(
+
+  Math.min(window.devicePixelRatio, 1.7)
+
+);
+
+renderer.setSize(
+
+  window.innerWidth,
+
+  window.innerHeight
+
+);
+
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+// -----------------------------
+
+// 2. LUMIÈRES
+
+// -----------------------------
+
+scene.add(new THREE.AmbientLight(0xffffff, 1.4));
+
+const goldLight = new THREE.PointLight(
+
+  0xffc96b,
+
+  35,
+
+  25
+
+);
+
+goldLight.position.set(3, 3, 5);
+
+scene.add(goldLight);
+
+const blueLight = new THREE.PointLight(
+
+  0x456ca8,
+
+  25,
+
+  25
+
+);
+
+blueLight.position.set(-4, -2, 3);
+
+scene.add(blueLight);
+
+// -----------------------------
+
+// 3. OBJETS DORÉS
+
+// -----------------------------
+
+const decorationGroup = new THREE.Group();
+
+scene.add(decorationGroup);
+
+const goldMaterial = new THREE.MeshStandardMaterial({
+
+  color: 0xd5a94f,
+
+  metalness: 0.85,
+
+  roughness: 0.22
+
+});
+
+for (let i = 0; i < 12; i++) {
+
+  const geometry = new THREE.TorusGeometry(
+
+    0.15 + Math.random() * 0.22,
+
+    0.012,
+
+    8,
+
+    40
+
+  );
+
+  const ring = new THREE.Mesh(
+
+    geometry,
+
+    goldMaterial
+
+  );
+
+  ring.position.set(
+
+    (Math.random() - 0.5) * 13,
+
+    (Math.random() - 0.5) * 9,
+
+    -Math.random() * 5
+
+  );
+
+  ring.rotation.set(
+
+    Math.random() * Math.PI,
+
+    Math.random() * Math.PI,
+
+    Math.random() * Math.PI
+
+  );
+
+  decorationGroup.add(ring);
+
+}
+
+// -----------------------------
+
+// 4. PARTICULES DE NEIGE
+
+// -----------------------------
+
+const snowCount = 850;
+
+const snowGeometry = new THREE.BufferGeometry();
+
+const snowPositions = new Float32Array(
+
+  snowCount * 3
+
+);
+
+for (let i = 0; i < snowCount; i++) {
+
+  snowPositions[i * 3] =
+
+    (Math.random() - 0.5) * 18;
+
+  snowPositions[i * 3 + 1] =
+
+    (Math.random() - 0.5) * 14;
+
+  snowPositions[i * 3 + 2] =
+
+    (Math.random() - 0.5) * 12;
+
+}
+
+snowGeometry.setAttribute(
+
+  'position',
+
+  new THREE.BufferAttribute(snowPositions, 3)
+
+);
+
+const snowMaterial = new THREE.PointsMaterial({
+
+  color: 0xffe9c0,
+
+  size: 0.035,
+
+  transparent: true,
+
+  opacity: 0.8,
+
+  sizeAttenuation: true
+
+});
+
+const snow = new THREE.Points(
+
+  snowGeometry,
+
+  snowMaterial
+
+);
+
+scene.add(snow);
+
+// -----------------------------
+
+// 5. CARTES PHOTO 3D
+
+// -----------------------------
+
+const photoGroup = new THREE.Group();
+
+scene.add(photoGroup);
+
+const loader = new THREE.TextureLoader();
+
+function createPhoto(path, x, y, rotation) {
+
+  loader.load(
+
+    path,
+
+    texture => {
+
+      texture.colorSpace = THREE.SRGBColorSpace;
+
+      const ratio = texture.image.width / texture.image.height;
+
+      const height = 2.5;
+
+      const width = height * ratio;
+
+      const geometry = new THREE.PlaneGeometry(
+
+        width,
+
+        height
+
+      );
+
+      const material = new THREE.MeshBasicMaterial({
+
+        map: texture,
+
+        side: THREE.DoubleSide
+
+      });
+
+      const photo = new THREE.Mesh(
+
+        geometry,
+
+        material
+
+      );
+
+      photo.position.set(x, y, 0);
+
+      photo.rotation.z = rotation;
+
+      photoGroup.add(photo);
+
+      // Cadre doré
+
+      const frame = new THREE.LineSegments(
+
+        new THREE.EdgesGeometry(geometry),
+
+        new THREE.LineBasicMaterial({
+
+          color: 0xe8c783
+
+        })
+
+      );
+
+      frame.position.copy(photo.position);
+
+      frame.rotation.copy(photo.rotation);
+
+      frame.position.z += 0.015;
+
+      photoGroup.add(frame);
+
+    },
+
+    undefined,
+
+    () => {
+
+      console.warn('Photo introuvable :', path);
+
+    }
+
+  );
+
+}
+
+createPhoto('cesaria-1.jpg', -1.1, 0, -0.08);
+
+createPhoto('cesaria-2.jpg', 1.1, 0, 0.08);
+
+// -----------------------------
+
+// 6. ANIMATION AU SCROLL
+
+// -----------------------------
+
+const sections = gsap.utils.toArray('.content');
+
+sections.forEach((content, index) => {
+
+  gsap.to(content, {
+
+    opacity: 1,
+
+    y: 0,
+
+    duration: 1.2,
+
+    ease: 'power3.out',
+
+    scrollTrigger: {
+
+      trigger: content.parentElement,
+
+      start: 'top 65%',
+
+      end: 'center center',
+
+      toggleActions: 'play none none reverse'
+
+    }
+
+  });
+
+});
+
+// Déplacement cinématographique de la caméra
+
+const cameraPath = [
+
+  { z: 9, x: 0, y: 0 },
+
+  { z: 7, x: 0.2, y: 0.2 },
+
+  { z: 8, x: -0.3, y: 0.4 },
+
+  { z: 6.5, x: 0.3, y: -0.2 },
+
+  { z: 8, x: -0.2, y: 0.2 },
+
+  { z: 7, x: 0, y: 0 },
+
+];
+
+cameraPath.forEach((position, index) => {
+
+  const section = document.querySelectorAll('main section')[index];
+
+  if (!section) return;
+
+  gsap.to(camera.position, {
+
+    ...position,
+
+    ease: 'none',
+
+    scrollTrigger: {
+
+      trigger: section,
+
+      start: 'top bottom',
+
+      end: 'bottom top',
+
+      scrub: 1.5
+
+    }
+
+  });
+
+});
+
+// -----------------------------
+
+// 7. ROTATION PERMANENTE
+
+// -----------------------------
+
+const clock = new THREE.Clock();
+
+function animate() {
+
+  requestAnimationFrame(animate);
+
+  const elapsed = clock.getElapsedTime();
+
+  decorationGroup.rotation.y =
+    Math.sin(elapsed * 0.15) * 0.12 + pointer.x * 0.025;
+  decorationGroup.rotation.x =
+    Math.cos(elapsed * 0.12) * 0.08 + pointer.y * 0.025;
+
+  photoGroup.rotation.y =
+    Math.sin(elapsed * 0.4) * 0.08 + pointer.x * 0.035;
+  photoGroup.position.y =
+
+    Math.sin(elapsed * 0.7) * 0.08;
+
+  // Chute de neige
+
+  const positions = snow.geometry.attributes.position.array;
+
+  for (let i = 0; i < snowCount; i++) {
+
+    positions[i * 3 + 1] -= 0.012;
+
+    positions[i * 3] +=
+
+      Math.sin(elapsed + i) * 0.0015;
+
+    if (positions[i * 3 + 1] < -7) {
+
+      positions[i * 3 + 1] = 7;
+
+    }
+
+  }
+
+  snow.geometry.attributes.position.needsUpdate = true;
+
+  snow.rotation.y = Math.sin(elapsed * 0.1) * 0.05;
+  goldLight.position.x = 3 + pointer.x * 2;
+  goldLight.position.y = 3 - pointer.y * 1.5;
+  camera.lookAt(pointer.x * 0.18, -pointer.y * 0.12, 0);
+  renderer.render(scene, camera);
+
+}
+
+animate();
+
+// -----------------------------
+
+// 8. RESPONSIVE
+
+// -----------------------------
+
+window.addEventListener('resize', () => {
+
+  camera.aspect =
+
+    window.innerWidth / window.innerHeight;
+
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(
+
+    window.innerWidth,
+
+    window.innerHeight
+
+  );
+
+  renderer.setPixelRatio(
+
+    Math.min(window.devicePixelRatio, 1.7)
+
+  );
+  pointer.x = 0;
+  pointer.y = 0;
+  ScrollTrigger.refresh();
+
+});
+
+</script>
+
+</body>
+
+</html>
